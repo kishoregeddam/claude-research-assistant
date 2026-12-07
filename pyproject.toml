@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-research-assistant"
+version = "1.0.0"
+description = "A tool-using research assistant built on Anthropic's Messages API."
+requires-python = ">=3.10"
+dependencies = ["anthropic>=0.50.0", "python-dotenv>=1.0.1", "ddgs>=9.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+claude-research = "research_assistant.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["research_assistant*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
