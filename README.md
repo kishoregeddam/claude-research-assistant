@@ -10,6 +10,17 @@ schema-constrained JSON, and records token/cache/cost metrics.
 > requirement to use the Anthropic client SDK + Messages API and implement the agent loop
 > yourself. The project does not require the Claude Code CLI or `claude-agent-sdk`.
 
+## Claude Solution Architecture Review
+
+Assessment-ready design deliverables:
+
+- **[1–2 page design review](DESIGN_REVIEW.md)** — solution overview, Messages API flow, tools, thinking, caching, security, scale, cost and performance.
+- **[Architecture diagram and request sequence](docs/architecture.md)** — enterprise assistant, Claude, tools and data sources.
+- **[Decision rationale](DECISIONS.md)** — why each major architectural choice was made and its trade-offs.
+- **[Cost and performance summary](COST_PERFORMANCE.md)** — measurement table, cost formula and pilot measurement plan.
+
+The design distinguishes the current runnable reference implementation from the proposed enterprise production target. No live benchmark or cost result is claimed without workload measurements.
+
 ## Features
 
 - Messages API with system and user/assistant/tool-result turns.
