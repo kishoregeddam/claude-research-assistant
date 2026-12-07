@@ -2,6 +2,13 @@
 
 A domain-specific research assistant built with the **official Claude Agent SDK for Python**. It combines typed custom MCP tools, a reusable research-brief skill, resumable sessions, model/user/tool governance, and per-run/session spend controls. The earlier Messages API implementation remains available as a separate reference module.
 
+
+## Domain-Specific Claude Agent (Lab Submission)
+
+The primary domain-specific agent deliverable is the **IT Operations Knowledge Agent** in [domain-agent/](domain-agent/README.md). It is a self-contained Python project using the official Claude Agent SDK, two typed read-only MCP tools (runbook search and service-status lookup), a reusable IT incident-triage skill, resumable SDK sessions, user/model/tool governance, spend controls, audit logging, architecture documentation, and sample interactions. Start with [its README](domain-agent/README.md), [governance](domain-agent/GOVERNANCE.md), and [tool catalogue](domain-agent/TOOL_CATALOG.md).
+
+The root-level `domain_agent/` package is an additional research-assistant implementation; it is separate from the IT Operations lab submission.
+
 ## Lab deliverables
 
 - **Runnable source:** `domain_agent/` (Claude Agent SDK runtime) and `research_assistant/` (Messages API reference implementation).
