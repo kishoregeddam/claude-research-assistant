@@ -1,9 +1,7 @@
 """Environment-backed, fail-closed configuration."""
 from __future__ import annotations
-
 import os
 from dataclasses import dataclass
-
 
 @dataclass(frozen=True)
 class Settings:
@@ -13,7 +11,8 @@ class Settings:
     run_budget_usd: float
     session_budget_usd: float
     max_turns: int
-    max_output_tokens: int
+    max_thinking_tokens: int
+    max_session_tokens: int
     database_path: str
 
     @classmethod
@@ -25,6 +24,7 @@ class Settings:
             run_budget_usd=float(os.getenv("RUN_BUDGET_USD", "0.20")),
             session_budget_usd=float(os.getenv("SESSION_BUDGET_USD", "1.00")),
             max_turns=int(os.getenv("MAX_TURNS", "8")),
-            max_output_tokens=int(os.getenv("MAX_OUTPUT_TOKENS", "1200")),
+            max_thinking_tokens=int(os.getenv("MAX_THINKING_TOKENS", "1024")),
+            max_session_tokens=int(os.getenv("MAX_SESSION_TOKENS", "20000")),
             database_path=os.getenv("SESSION_DB", "data/agent_sessions.sqlite3"),
         )
