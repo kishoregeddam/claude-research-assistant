@@ -1,0 +1,7 @@
+{
+  "services": [
+    {"name":"Payroll Portal","aliases":["payroll"],"status":"degraded","impact":"Intermittent sign-in failures reported by a subset of employees.","owner":"Enterprise Applications","severity":"P2","escalation":"Enterprise Apps on-call via internal incident channel","last_updated":"2026-12-07T09:30:00Z","source":"Sample fixture; replace with live service registry."},
+    {"name":"Corporate VPN","aliases":["vpn","remote access"],"status":"operational","impact":"No active incident recorded in this sample catalogue.","owner":"Network Operations","severity":"none","escalation":"Network Operations service desk queue","last_updated":"2026-12-07T09:30:00Z","source":"Sample fixture; replace with live service registry."},
+    {"name":"Email and Calendar","aliases":["email","calendar","mail"],"status":"operational","impact":"No active incident recorded in this sample catalogue.","owner":"Workplace Technology","severity":"none","escalation":"Workplace Technology service desk queue","last_updated":"2026-12-07T09:30:00Z","source":"Sample fixture; replace with live service registry."}
+  ]
+}
