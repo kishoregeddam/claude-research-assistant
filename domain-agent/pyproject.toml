@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "it-ops-claude-agent"
+version = "1.0.0"
+description = "Governed IT operations knowledge agent using the Claude Agent SDK."
+requires-python = ">=3.10"
+dependencies = [
+  "claude-agent-sdk>=0.1.0",
+  "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+itops-agent = "domain_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["domain_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
