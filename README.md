@@ -1,6 +1,6 @@
-# Claude Domain-Specific Research Agent
+# Claude Agent Projects: IT Operations and Research
 
-A domain-specific research assistant built with the **official Claude Agent SDK for Python**. It combines typed custom MCP tools, a reusable research-brief skill, resumable sessions, model/user/tool governance, and per-run/session spend controls. The earlier Messages API implementation remains available as a separate reference module.
+This public repository contains a primary IT Operations domain-specific Claude Agent SDK project and a separate research-assistant reference implementation.
 
 
 ## Domain-Specific Claude Agent (Lab Submission)
@@ -9,9 +9,9 @@ The primary domain-specific agent deliverable is the **IT Operations Knowledge A
 
 The root-level `domain_agent/` package is an additional research-assistant implementation; it is separate from the IT Operations lab submission.
 
-## Lab deliverables
+## Additional Research Assistant Reference
 
-- **Runnable source:** `domain_agent/` (Claude Agent SDK runtime) and `research_assistant/` (Messages API reference implementation).
+The root-level `domain_agent/` and `research_assistant/` packages demonstrate a separate research workflow; the graded IT Operations lab submission is the self-contained `domain-agent/` project above.
 - **Architecture:** [Agent architecture diagram](docs/agent-architecture.md).
 - **Custom tools:** `search_research_sources` and `summarize_research_findings`, with typed JSON schemas.
 - **Reusable skill:** [Research Brief Skill](skills/research-brief/SKILL.md), implemented independently in `domain_agent/skill.py`.
@@ -22,7 +22,7 @@ The root-level `domain_agent/` package is an additional research-assistant imple
 
 ## Quick start
 
-Requires Python 3.10+, an Anthropic API key, and a supported Claude Code runtime environment required by the Agent SDK.
+Requires Python 3.10+ and an Anthropic API key. The Claude Agent SDK package bundles the Claude Code CLI.
 
 ```bash
 python -m venv .venv
