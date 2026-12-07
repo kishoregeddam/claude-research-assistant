@@ -35,7 +35,8 @@ class ITOpsAgent:
     async def ask(self, user_id: str, prompt: str, session_id: str | None = None) -> dict:
         self.policy.authorize_user(user_id)
         self.policy.authorize_model(self.settings.model)
-        prior_cost = 0.0
+        if not self.settings.api_key:
+            raise RuntimeError("ANTHROPIC_API_KEY is required; configure it in .env.")
         if session_id:
             prior_cost = self.store.get(session_id, user_id)["cumulative_cost_usd"]
             if prior_cost >= self.settings.max_session_spend_usd:
@@ -51,12 +52,18 @@ class ITOpsAgent:
             self._audit({"user_id": user_id, "event": "tool_allowed", "tool": name, "session_id": session_id})
             return {}
 
+        async def post_tool(input_data, tool_use_id, context):
+            self._audit({"user_id": user_id, "event": "tool_result", "tool": input_data.get("tool_name", ""),
+                         "session_id": session_id})
+            return {}
+
         options = ClaudeAgentOptions(
             model=self.settings.model,
             cwd=str(self.settings.workspace.resolve()),
             system_prompt=SYSTEM_PROMPT,
             mcp_servers={"itops": tool_server},
-            allowed_tools=list(self.settings.allowed_tools),
+            tools=[],  # No built-in shell/filesystem/web tools; only our MCP tools are exposed.
+            allowed_tools=list(self.settings.allowed_tools),  # Auto-approve these exact MCP tools.
             disallowed_tools=list(self.settings.disallowed_tools),
             strict_mcp_config=True,
             permission_mode="default",
@@ -64,7 +71,10 @@ class ITOpsAgent:
             max_budget_usd=self.settings.max_budget_usd,
             effort=self.settings.thinking_effort,
             setting_sources=[],
-            hooks={"PreToolUse": [HookMatcher(matcher="mcp__itops__", hooks=[pre_tool])]},
+            hooks={
+                "PreToolUse": [HookMatcher(matcher="mcp__itops__.*", hooks=[pre_tool])],
+                "PostToolUse": [HookMatcher(matcher="mcp__itops__.*", hooks=[post_tool])],
+            },
             resume=session_id,
         )
         text_parts, result_meta = [], None
