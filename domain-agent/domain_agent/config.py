@@ -28,8 +28,8 @@ class Settings:
         csv = lambda name, default: tuple(x.strip() for x in os.getenv(name, default).split(",") if x.strip())
         return cls(
             api_key=os.getenv("ANTHROPIC_API_KEY", ""),
-            model=os.getenv("ITOPS_MODEL", "claude-sonnet-4-5"),
-            allowed_models=frozenset(csv("ALLOWED_MODELS", "claude-sonnet-4-5")),
+            model=os.getenv("ITOPS_MODEL", "sonnet"),
+            allowed_models=frozenset(csv("ALLOWED_MODELS", "sonnet")),
             approved_users=frozenset(x.lower() for x in csv("APPROVED_USERS", "alice,bob,helpdesk")),
             allowed_tools=csv("ALLOWED_TOOLS", "mcp__itops__search_runbooks,mcp__itops__lookup_service_status"),
             disallowed_tools=csv("DISALLOWED_TOOLS", "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"),
