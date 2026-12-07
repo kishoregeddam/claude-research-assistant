@@ -1,6 +1,6 @@
-# Claude Agent Projects: IT Operations and Research
+# Claude Domain-Specific Research Assistant
 
-This public repository contains a primary IT Operations domain-specific Claude Agent SDK project and a separate research-assistant reference implementation.
+A production-style research assistant built with the official Claude Agent SDK for Python. A separate IT Operations agent example is also included.
 
 
 ## Domain-Specific Claude Agent (Lab Submission)
@@ -9,9 +9,9 @@ The primary domain-specific agent deliverable is the **IT Operations Knowledge A
 
 The root-level `domain_agent/` package is an additional research-assistant implementation; it is separate from the IT Operations lab submission.
 
-## Additional Research Assistant Reference
+## Research Assistant Implementation Details
 
-The root-level `domain_agent/` and `research_assistant/` packages demonstrate a separate research workflow; the graded IT Operations lab submission is the self-contained `domain-agent/` project above.
+The `domain_agent/` package is the Claude Agent SDK implementation for this lab. The `research_assistant/` package preserves the earlier Anthropic Messages API implementation as a separate reference.
 - **Architecture:** [Agent architecture diagram](docs/agent-architecture.md).
 - **Custom tools:** `search_research_sources` and `summarize_research_findings`, with typed JSON schemas.
 - **Reusable skill:** [Research Brief Skill](skills/research-brief/SKILL.md), implemented independently in `domain_agent/skill.py`.
