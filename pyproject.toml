@@ -4,19 +4,20 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "claude-research-assistant"
-version = "1.0.0"
-description = "A tool-using research assistant built on Anthropic's Messages API."
+version = "2.0.0"
+description = "A domain-specific research agent built with Anthropic's Claude Agent SDK."
 requires-python = ">=3.10"
-dependencies = ["anthropic>=0.50.0", "python-dotenv>=1.0.1", "ddgs>=9.0.0"]
+dependencies = ["claude-agent-sdk>=0.1.0", "anthropic>=0.50.0", "python-dotenv>=1.0.1", "ddgs>=9.0.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]
 claude-research = "research_assistant.cli:main"
+claude-domain-agent = "domain_agent.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["research_assistant*"]
+include = ["research_assistant*", "domain_agent*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
