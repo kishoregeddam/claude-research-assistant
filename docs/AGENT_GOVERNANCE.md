@@ -11,11 +11,12 @@ Only `search_research_sources` and `summarize_research_findings` are exposed thr
 ## Spend and token controls
 - `RUN_BUDGET_USD`: SDK `max_budget_usd` for each invocation.
 - `SESSION_BUDGET_USD`: application preflight cap across resumed turns, based on persisted SDK-reported cost.
-- `MAX_TURNS`: caps agent turns.
-- `MAX_OUTPUT_TOKENS`: documented policy target for output sizing; SDK Agent options do not expose a universal hard output-token cap across all model/runtime configurations, so enforce a provider-supported output cap if required for your deployment. The SDK budget and turn caps remain the hard spend controls here.
+- `MAX_TURNS`: caps agent turns per invocation.
+- `MAX_THINKING_TOKENS`: caps the SDK extended-thinking budget for the invocation.
+- `MAX_SESSION_TOKENS`: rejects a new invocation when cumulative input + output tokens reach the configured session threshold. This is a preflight/session boundary, not a mid-generation hard output-token interrupt.
 - Input/output token counts and SDK-reported `total_cost_usd` are appended to `data/usage.jsonl` and aggregated in SQLite.
 
-The SDK may stop at its budget boundary; usage is finalized from the result message. Costs are estimates/provider-reported values and should be reconciled with Anthropic Console billing. Never set pricing to invented values.
+The SDK may stop at its budget boundary; usage is finalized from the result message. Costs are provider-reported estimates and should be reconciled with Anthropic Console billing. Never set pricing to invented values.
 
 ## User checks and production hardening
 The sample CLI uses `--user` and an environment allow-list to demonstrate authorization. In production, derive user identity from a trusted authenticated principal, isolate session keys by tenant, protect SQLite, encrypt backups, apply retention, and emit audit logs to a protected sink.
@@ -23,9 +24,9 @@ The sample CLI uses `--user` and an environment allow-list to demonstrate author
 ## Demonstration
 ```bash
 # Allowed
-ALLOWED_USERS=local-demo python -m domain_agent.cli "Summarize the evidence on retrieval augmented generation" --session demo
+ALLOWED_USERS=local-demo python -m domain_agent.cli "Summarize retrieval research" --session demo
 
-# Blocked user (expected PolicyError)
+# Blocked user (expected PolicyError before SDK invocation)
 python -m domain_agent.cli "Run a research query" --user unapproved-user
 
 # Blocked model (set CLAUDE_MODEL to a model not in ALLOWED_MODELS)
