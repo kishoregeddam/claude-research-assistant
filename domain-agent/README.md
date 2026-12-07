@@ -89,11 +89,12 @@ home or provide a managed session service.
 
 ## Governance and spend controls
 
-See [GOVERNANCE.md](GOVERNANCE.md). Defaults:
+See [GOVERNANCE.md](GOVERNANCE.md). The implementation sets `tools=[]` to remove built-in tools, registers only its in-process MCP server, and uses `allowed_tools` to auto-approve the two named custom tools. Defaults:
 - approved model must be in `ALLOWED_MODELS`;
 - caller must be in `APPROVED_USERS`;
 - only the two named MCP tools are allow-listed; other tools are disallowed;
 - `max_turns` and `max_budget_usd` bound each run;
+- PreToolUse and PostToolUse hooks audit tool decisions and results;
 - SQLite registry enforces a cumulative per-session spend ceiling before a resumed turn;
 - PreToolUse/PostToolUse hooks write audit events without recording prompt content.
 
